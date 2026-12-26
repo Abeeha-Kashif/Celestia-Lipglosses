@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Celestia</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Jost:wght@300;400;500&display=swap');
+
+:root {
+  --white: #fffdfd;
+  --petal: #fdeef0;
+  --baby: #f4b9c5;   /* logo */
+  --rose: #d9798f;
+  --berry: #8f3b52;  /* text, readable on white and pink */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--berry);
+  background: var(--white);
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; }
+
+/* Navigation */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 6%;
+  border-bottom: 1px solid var(--petal);
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a:hover { color: var(--rose); }
+
+/* Matte lip pencil logo: baby pink + dry, waxy grain */
+.logo {
+  display: inline-block;
+  font-family: 'Caveat Brush', cursive;
+  font-weight: 400;
+  font-size: 2.8rem;
+  line-height: 1.2;
+  padding: 0 .1em;
+  color: var(--baby); /* fallback */
+  background-color: var(--baby);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(115deg, transparent 0 2px, rgba(255,255,255,.35) 2px 3px);
+  background-blend-mode: soft-light, normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* slightly rough pencil edge + soft depth; needs the SVG filter in index.html */
+  filter: url(#pencil) drop-shadow(0 1px 0 rgba(143,59,82,.25));
+}
+.logo--hero { font-size: clamp(4.5rem, 17vw, 12rem); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 5rem 6%;
+  background: var(--petal);
+}
+.hero p { font-size: 1.25rem; margin-bottom: 2rem; }
+
+.btn {
+  display: inline-block;
+  padding: .8rem 2.2rem;
+  border: 1px solid var(--berry);
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--white);
+  font-weight: 400;
+  transition: background .2s;
+}
+.btn:hover { background: #a94a64; }
+
+/* Product shades */
+.collection { padding: 4rem 6%; text-align: center; }
+.collection h2 { font-weight: 400; margin-bottom: 2rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+.gloss { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto .8rem; }
+
+footer { padding: 2rem; text-align: center; background: var(--baby); }
+
+@media (max-width: 600px) {
+  .nav-links { gap: 1.2rem; }
+  .hero { padding: 3.5rem 6%; }
+}
+
+.page[hidden] { display: none; }
+.home { min-height: calc(100vh - 170px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.collection h3 { font-weight: 400; font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+.card { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; }
+.card:hover .gloss { transform: translateY(-4px); }
+.card .gloss { transition: transform .2s; max-width: 190px; }
+dialog { margin: auto; width: min(92vw, 360px); max-height: 92vh; padding: 1.8rem; border: 0; border-radius: 24px; text-align: center; color: var(--berry); background: var(--white); }
+dialog::backdrop { background: rgba(143,59,82,.35); }
+dialog h2 { font-weight: 400; }
+dialog p { margin-bottom: .8rem; }
+.about { max-width: 700px; margin: 0 auto; min-height: calc(100vh - 200px); }
+.about .creator { font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: clamp(3rem, 10vw, 5rem); line-height: 1.2; color: #ff1493; margin-bottom: 1.5rem; }
+.about p { font-size: 1.15rem; }
+#shop .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 900px; margin: 0 auto; align-items: start; }
+@media (max-width: 600px) {
+  #shop { padding-left: 3%; padding-right: 3%; }
+  #shop .grid { gap: 1rem .4rem; }
+  #shop .card { font-size: .8rem; line-height: 1.3; }
+}
+.nav-links { flex-wrap: wrap; }
+.auth { max-width: 400px; margin: 0 auto; min-height: calc(100vh - 200px); }
+.auth form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+.auth textarea, .auth input { display: block; width: 100%; margin-top: .3rem; padding: .7rem 1rem; font: inherit; color: var(--berry); background: var(--petal); border: 1px solid var(--baby); border-radius: 12px; }
+.auth .btn { font: inherit; cursor: pointer; }
+.auth output, .auth p { display: block; margin-top: 1rem; }
+body:not(.in) .member, body.in .guest { display: none; }
+.auth textarea { display: block; width: 100%; margin-top: .3rem; resize: vertical; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="soft"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="wet" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="6" specularConstant=".8" specularExponent="22" lighting-color="#fff" result="l">
+        <feDistantLight azimuth="235" elevation="50"/>
+      </feSpecularLighting>
+      <feComposite in="l" in2="SourceAlpha" operator="in" result="l2"/>
+      <feComposite in="SourceGraphic" in2="l2" operator="arithmetic" k2="1" k3="1" result="lit"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#8f3b52" flood-opacity=".25"/>
+    </filter>
+    <filter id="matte">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .5 0 0 0 -.15" result="grain"/>
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>
+    <filter id="pencil">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+    </filter>
+  </svg>
+
+  <nav class="navbar">
+    <a href="#home" class="logo">Celestia</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li class="member"><a href="#shop">Shop</a></li>
+      <li class="member"><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="guest"><a href="#login">Login</a></li>
+      <li class="guest"><a href="#register">Sign up</a></li>
+      <li class="member"><a href="#home" id="logout">Log out</a></li>
+    </ul>
+  </nav>
+
+    <main>
+    <section class="page hero home" id="home">
+      <h1 class="logo logo--hero">Celestia</h1>
+      <p>Soft color, glossy finish.</p>
+      <div class="actions"><a href="#register" class="btn guest">Sign up</a> <a href="#login" class="btn guest">Login</a> <a href="#shop" class="btn member">Visit the shop</a></div>
+    </section>
+    <section class="page collection" id="shop" hidden></section>
+    <section class="page collection about" id="about" hidden>
+      <h1 class="creator">Abeeha Kashif</h1>
+      <p>Abeeha Kashif is the creator of Celestia. She started her business in 2017 out of a passion for lip glosses and everything that goes with them, from soft pinks to rich browns, bold reds and a touch of sparkle. Abeeha takes requests from people, so if there is a shade you have been looking for, you can ask her for it. She also updates her collection from time to time, so there is always something new to try.</p>
+    </section>
+    <section class="page collection auth" id="login" hidden>
+      <h2>Login</h2>
+      <form>
+        <label>Email<input type="email" name="email" required ></label>
+        <label>Password<input type="password" name="password" required ></label>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <output></output>
+      <p>New here? <a href="#register"><u>Sign up</u></a></p>
+    </section>
+    <section class="page collection auth" id="register" hidden>
+      <h2>Create an account</h2>
+      <form>
+        <label>Name<input type="text" name="name" required ></label>
+        <label>Email<input type="email" name="email" required ></label>
+        <label>Password (at least 8 characters)<input type="password" name="password" required minlength="8"></label>
+        <label>Confirm password<input type="password" name="confirm" required ></label>
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+      <output></output>
+      <p>Already registered? <a href="#login"><u>Log in</u></a></p>
+    </section>
+    <section class="page collection auth" id="contact" hidden>
+      <h2>Contact us</h2>
+      <p>Ask about an order or request a new shade.</p>
+      <form id="contact-form">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+      </form>
+      <output></output>
+      <p>Or call us: <a href="tel:+923001234567"><u>0300 1234567</u></a></p>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-name">
+    <div id="d-pic"></div>
+    <h2 id="d-name"></h2>
+    <p id="d-text"></p>
+    <p id="d-info"></p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <footer>Celestia, made for soft days.<br>Contact us: <a href="tel:+923001234567">0300 1234567</a></footer>
+
+  <script>
+    const range = {
+      Pinks: [["Baby Pink","#f4b9c5","A soft, milky pink for everyday wear."],["Rose Petal","#e58fa3","A fresh rosy pink with a cool tone."],["Candy Bloom","#e8658f","A bright, playful pink."]],
+      Browns: [["Latte","#c49a84","A creamy light brown nude."],["Cinnamon","#a9674c","A warm, spiced brown."],["Cocoa","#7a4638","A deep chocolate brown."]],
+      Reds: [["Strawberry","#d9434f","A juicy, sheer red."],["Cherry","#b51e36","A classic glossy red."],["Mulberry","#8c2440","A deep berry red."]]
+    };
+    const blob = "M62 30C110 8 168 22 170 62C172 92 138 98 142 132C147 168 150 214 104 222C58 230 34 204 44 168C52 138 22 128 26 92C29 60 36 42 62 30Z";
+    const sparkle = () => Array.from({length: 70}, (_, i) => {
+      const x = 45 + (i * 47) % 105, y = 45 + (i * 71) % 165;
+      return `<circle cx="${x}" cy="${y}" r="${1 + i % 3 * .7}" fill="${["#fff","#ffe9a8","#ffd1ec"][i % 3]}"/>`;
+    }).join("");
+    const art = (n, c, g) => `<svg class="gloss" viewBox="0 0 200 250" role="img" aria-label="${n} swatch">
+      <path d="${blob}" fill="${c}" fill-opacity="${g === "oil" ? .6 : 1}" filter="url(#${g === "matte" ? "matte" : "wet"})"/>
+      ${g === "glitter" ? sparkle() : ""}
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#soft)" opacity="${g === "matte" ? 0 : 1}">
+        <path d="M52 72C58 46 92 32 128 38" stroke-width="10" opacity=".85"/>
+        <path d="M66 176C62 196 78 208 100 208" stroke-width="6" opacity=".7"/>
+        <path d="M78 96C100 120 88 150 106 176" stroke-width="14" opacity=".22"/>
+      </g></svg>`;
+    const shop = document.getElementById("shop");
+    const detail = document.getElementById("detail");
+    const el = id => document.getElementById(id);
+    shop.innerHTML = '<h2>Lip glosses, mattes and oils</h2>';
+    for (const [family, items] of Object.entries(range)) {
+      shop.insertAdjacentHTML("beforeend", `<h3>${family}</h3><div class="grid"></div>`);
+      const all = items.flatMap(([n, c, t]) => [[n, c, t], ["Glitter " + n, c, t + " With fine sparkle.", "glitter"], ["Matte " + n, c, t + " With a soft matte finish.", "matte"], [n + " Lip Oil", c, t + " In a light, sheer lip oil.", "oil"]]);
+      for (const [name, color, text, glitter] of all) {
+        const card = document.createElement("button");
+        card.className = "card";
+        card.innerHTML = art(name, color, glitter) + name;
+        card.onclick = () => {
+          el("d-pic").innerHTML = art(name, color, glitter);
+          el("d-name").textContent = name;
+          el("d-text").textContent = text;
+          el("d-info").textContent = ({ matte: "Full color · Matte finish", oil: "Sheer tint · Glassy shine", glitter: "Sheer to medium color · Sparkly shine" }[glitter] || "Sheer to medium color · High shine") + " · 5 ml";
+          detail.showModal();
+        };
+        shop.lastElementChild.append(card);
+      }
+    }
+    // Demo login: the account is kept only in this browser
+    let loggedIn = false;
+    let account = null;
+    try { account = JSON.parse(localStorage.getItem("celestiaUser")); } catch (e) {}
+    const scramble = t => [...t].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7);
+
+    function route() {
+      let id = ["#shop", "#about", "#contact", "#login", "#register"].includes(location.hash) ? location.hash.slice(1) : "home";
+      if (!loggedIn && (id === "shop" || id === "about")) id = "login";
+      if (loggedIn && (id === "login" || id === "register")) id = "home";
+      document.body.classList.toggle("in", loggedIn);
+      document.querySelectorAll(".page").forEach(x => x.hidden = x.id !== id);
+      detail.close();
+      window.scrollTo(0, 0);
+    }
+    document.querySelectorAll("#login form, #register form").forEach(form => form.addEventListener("submit", e => {
+      e.preventDefault();
+      const out = form.nextElementSibling;
+      const f = form.elements;
+      const email = f.email.value.trim().toLowerCase();
+      const pass = scramble(f.password.value);
+      if (f.confirm) {
+        if (f.confirm.value !== f.password.value) { out.textContent = "Passwords do not match."; return; }
+        account = { email, pass };
+        try { localStorage.setItem("celestiaUser", JSON.stringify(account)); } catch (e) {}
+      } else if (!account || account.email !== email || account.pass !== pass) {
+        out.textContent = "Wrong email or password, or you have not signed up yet.";
+        return;
+      }
+      loggedIn = true;
+      out.textContent = "";
+      form.reset();
+      location.hash = "home";
+    }));
+    el("contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const text = `Hi Celestia, I'm ${f.name.value.trim()}. ${f.message.value.trim()}`;
+      window.open("https://wa.me/923001234567?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+    el("logout").addEventListener("click", () => { loggedIn = false; route(); });
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>
